@@ -1,0 +1,539 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Overriding Bechtel colors to a White/Blue Premium Theme */
+    --wp--preset--color--bechtel-red: #0a4d8c !important; /* Deep Blue */
+    --wp--preset--color--bechtel-red-dark: #073560 !important; /* Darker Blue */
+    --wp--preset--color--bechtel-red-faded: #e6f0fa !important; /* Light Blue */
+    --wp--preset--color--bechtel-yellow: #1a73e8 !important; /* Bright Blue */
+    --wp--preset--color--bechtel-teal: #1a73e8 !important;
+    --wp--preset--color--bechtel-teal-dark: #0a4d8c !important;
+    
+    /* General colors */
+    --text-color-primary: #1e293b !important;
+    --text-color-secondary: #475569 !important;
+    --bg-color-primary: #ffffff !important;
+    --bg-color-secondary: #f8fafc !important;
+    
+    /* Premium aesthetics */
+    --premium-shadow: 0 10px 30px rgba(10, 77, 140, 0.08) !important;
+    --premium-transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Base resets & Typography */
+body, h1, h2, h3, h4, h5, h6, p, a, span, div {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+body {
+    background-color: var(--bg-color-primary) !important;
+    color: var(--text-color-primary) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Backgrounds */
+.bg-bechtel-red, .has-bechtel-red-background-color {
+    background-color: var(--wp--preset--color--bechtel-red) !important;
+}
+.bg-bechtel-red-dark, .has-bechtel-red-dark-background-color {
+    background-color: var(--wp--preset--color--bechtel-red-dark) !important;
+}
+.bg-bechtel-yellow, .has-bechtel-yellow-background-color {
+    background-color: var(--wp--preset--color--bechtel-yellow) !important;
+}
+
+/* Text colors */
+.text-bechtel-red, .has-bechtel-red-color {
+    color: var(--wp--preset--color--bechtel-red) !important;
+}
+.text-bechtel-red-dark, .has-bechtel-red-dark-color {
+    color: var(--wp--preset--color--bechtel-red-dark) !important;
+}
+
+/* Micro-animations and hover effects */
+a, button, .wp-block-bechtel-contact, .wp-block-bechtel-hover-card, .wp-block-bechtel-link-card {
+    transition: var(--premium-transition);
+}
+
+a:hover, button:hover {
+    filter: brightness(1.1);
+}
+
+/* Premium cards */
+.wp-block-bechtel-contact, .wp-block-bechtel-hover-card, .wp-block-bechtel-link-card, .wp-block-bechtel-download {
+    border: 1px solid rgba(10, 77, 140, 0.1) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02) !important;
+}
+
+.wp-block-bechtel-contact:hover, .wp-block-bechtel-hover-card:hover, .wp-block-bechtel-link-card:hover, .wp-block-bechtel-download:hover {
+    box-shadow: var(--premium-shadow);
+    transform: translateY(-4px) !important;
+    border-color: rgba(10, 77, 140, 0.2) !important;
+}
+
+/* Buttons */
+.wp-block-button__link, .btn {
+    background-color: var(--wp--preset--color--bechtel-yellow) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 4px 14px rgba(26, 115, 232, 0.3) !important;
+    text-transform: none !important;
+}
+
+.wp-block-button__link:hover, .btn:hover {
+    background-color: var(--wp--preset--color--bechtel-red) !important;
+    box-shadow: 0 6px 20px rgba(10, 77, 140, 0.4) !important;
+    transform: translateY(-2px);
+}
+
+/* General fixes */
+img {
+    border-radius: 8px;
+}
+
+
+
+/* Milestone Modal Styles */
+.milestone-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.milestone-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.milestone-modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.milestone-modal-overlay.active .milestone-modal-content {
+  transform: translateY(0) scale(1);
+}
+
+.milestone-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.milestone-modal-close:hover {
+  background: #ff2800;
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.milestone-modal-split {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .milestone-modal-split {
+    flex-direction: row;
+  }
+}
+
+.milestone-modal-image {
+  flex: 1;
+  max-height: 250px;
+}
+
+@media (min-width: 768px) {
+  .milestone-modal-image {
+    max-height: none;
+    flex: 1.2;
+  }
+}
+
+.milestone-modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.milestone-modal-text {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #f8f9fa;
+}
+
+.milestone-modal-text h2 {
+  font-family: var(--wp--preset--font-family--sans-bold, sans-serif);
+  color: #004a8b;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.milestone-modal-text p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.milestone-modal-cta {
+  background: #ff2800;
+  color: #fff;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  align-self: flex-start;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.milestone-modal-cta:hover {
+  background: #cc2000;
+}
+
+/* Vision, Values & Commitments Page Styles */
+.vv-hero { position: relative; padding: 120px 20px; text-align: center; color: #fff; background-size: cover; background-position: center; }
+.vv-hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 74, 139, 0.7); z-index: 1; }
+.vv-hero-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+.vv-hero h1 { font-size: 3rem; margin-bottom: 20px; font-weight: bold; }
+.vv-hero p { font-size: 1.25rem; opacity: 0.9; }
+.section-padding { padding: 80px 20px; }
+.vv-container { max-width: 1200px; margin: 0 auto; }
+.split-layout { display: flex; flex-direction: column; gap: 40px; align-items: center; }
+@media (min-width: 768px) { .split-layout { flex-direction: row; } }
+.vv-text-content, .vv-image-content { flex: 1; }
+.vv-section-title { font-size: 2.5rem; color: #004a8b; margin-bottom: 20px; }
+.vv-section-title.text-white { color: #fff; }
+.vv-lead { font-size: 1.2rem; font-weight: bold; color: #333; margin-bottom: 20px; }
+.vv-rounded-image { width: 100%; border-radius: 12px; object-fit: cover; }
+.shadow-lg { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+.bg-light { background-color: #f8f9fa; }
+.text-center { text-align: center; }
+.vv-grid { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
+@media (min-width: 768px) { .vv-grid { grid-template-columns: repeat(2, 1fr); } }
+.vv-card { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; text-align: left; }
+.vv-card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0,0,0,0.1); }
+.vv-card-icon { font-size: 2.5rem; margin-bottom: 15px; }
+.vv-card h3 { color: #004a8b; margin-bottom: 15px; font-size: 1.5rem; }
+.vv-commitments-desc { font-size: 1.2rem; max-width: 800px; margin: 0 auto 40px; opacity: 0.9; }
+.vv-commitments-list { display: flex; flex-direction: column; gap: 30px; }
+@media (min-width: 768px) { .vv-commitments-list { flex-direction: row; justify-content: center; gap: 50px; } }
+.vv-commitment-item h4 { font-size: 1.5rem; margin-bottom: 10px; border-bottom: 2px solid #ff2800; display: inline-block; padding-bottom: 5px; }
+
+/* Our People Page Styles */
+.team-hero { position: relative; padding: 140px 20px; text-align: center; color: #fff; background-size: cover; background-position: center; }
+.team-hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 74, 139, 0.6); z-index: 1; }
+.team-hero-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+.team-hero h1 { font-size: 3.5rem; margin-bottom: 20px; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.team-hero p { font-size: 1.25rem; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+.team-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.team-section-title { font-size: 2.5rem; color: #004a8b; margin-bottom: 10px; }
+.team-section-title.text-white { color: #fff; }
+.team-section-desc { font-size: 1.2rem; color: #555; margin-bottom: 50px; }
+.team-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+@media (min-width: 768px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+.team-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; text-align: left; }
+.team-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+.team-card-image { height: 250px; overflow: hidden; }
+.team-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.team-card:hover .team-card-image img { transform: scale(1.05); }
+.team-card-info { padding: 30px; }
+.team-card-info h3 { color: #004a8b; font-size: 1.5rem; margin-bottom: 5px; }
+.team-role { color: #ff2800; font-weight: bold; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 15px; }
+.team-bio { color: #666; line-height: 1.6; }
+.team-careers-cta { padding: 80px 20px; }
+.team-careers-cta h2 { font-size: 2.5rem; margin-bottom: 20px; }
+.team-careers-cta p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; opacity: 0.9; }
+.team-btn { display: inline-block; background-color: #ff2800; color: #fff; padding: 15px 35px; text-decoration: none; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; border-radius: 5px; transition: background-color 0.3s ease; }
+.team-btn:hover { background-color: #cc2000; color: #fff; }
+
+
+/* --- INNER PAGE HEADER FIX (Cursor Movement / Hover Issue) --- */
+/* Override Bechtel's default transparent header behavior for inner pages */
+body:not(.home) .banner--top:not(:hover) .megasearch__toggle,
+body:not(.home) .banner--top:not(:hover) .langs__toggle,
+body:not(.home) .banner--top:not(:hover) .nav__text--primary {
+  color: #004a8b !important;
+}
+
+body:not(.home) .banner--top:not(:hover) .hamburger__line {
+  background-color: #004a8b !important;
+}
+
+/* Ensure the banner is always white background */
+body:not(.home) .banner::after {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Ensure links are dark */
+body:not(.home) .banner .nav__text--primary {
+  color: #004a8b !important;
+}
+body:not(.home) .banner .nav__text--primary:hover {
+  color: #ff2800 !important;
+}
+
+/* Also fix the scroll down issue where the banner inner becomes invisible but leaves a white bar */
+body:not(.home) .banner--unpinned .banner__inner {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+/* Instead of just opacity 0, make it sticky or hide it completely */
+body:not(.home) .banner {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+}
+
+
+/* --- CUSTOM PROJECTS PAGE MEGA MENU OVERRIDES --- */
+.custom-projects-page .page__content {
+    display: block;
+    width: 100%;
+    background-color: transparent;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.custom-projects-page .page__content > * {
+    opacity: 1 !important;
+}
+
+.custom-projects-page .wp-block-bechtel-menu-layout-dynamic__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+@media (min-width: 1024px) {
+    .custom-projects-page .wp-block-bechtel-menu-dynamic-side {
+        width: 25%;
+        border-right: 1px solid #e5e7eb;
+        padding-right: 30px;
+    }
+    
+    .custom-projects-page .wp-block-bechtel-menu-dynamic-more {
+        width: 70%;
+    }
+}
+
+.custom-projects-page .meganav-header__heading {
+    display: none; /* Hide 'Additional Information' heading if it's not needed, or style it */
+}
+
+/* Ensure images in the extracted grid look good */
+.custom-projects-page .wp-block-bechtel-post-link figure img {
+    border-radius: 8px;
+    margin-bottom: 15px;
+    width: 100%;
+    height: auto;
+}
+
+.custom-projects-page .block-link__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 10px;
+    color: #004a8b;
+}
+
+.custom-projects-page .block-link__excerpt {
+    color: #555;
+    margin-top: 5px;
+}
+
+
+/* --- FIX FOR PROJECTS AND APPROACH PAGE GRIDS --- */
+.custom-projects-page .wp-block-bechtel-menu-dynamic-more {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Ensure the header (e.g. Additional Information) spans the full width of the grid */
+.custom-projects-page .wp-block-bechtel-menu-dynamic-more > header {
+    grid-column: 1 / -1;
+    margin-bottom: -10px;
+}
+
+/* If there is a tab wrapper, make it span full width too */
+.custom-projects-page .wp-block-bechtel-menu-dynamic-more > .wp-block-bechtel-menu-tabs {
+    grid-column: 1 / -1;
+}
+
+/* Make sure the post links look like cards */
+.custom-projects-page .wp-block-bechtel-post-link {
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-projects-page .block-link__media {
+    margin-bottom: 15px;
+}
+
+.custom-projects-page .block-link__image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+/* --- FIX FOR RIGHT SIDE OF TABS (DYNAMIC CONTENT) --- */
+@media (min-width: 1024px) {
+    .custom-projects-page .wp-block-bechtel-menu-dynamic-content {
+        width: 70%;
+        padding-left: 30px;
+    }
+}
+
+.custom-projects-page .wp-block-bechtel-menu-dynamic-content {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.custom-projects-page .wp-block-bechtel-tabs__panels {
+    display: block;
+    margin-top: 20px;
+}
+
+/* Ensure tab panels can display properly */
+.custom-projects-page .wp-block-bechtel-tabs__tabpanel {
+    display: none;
+}
+.custom-projects-page .wp-block-bechtel-tabs__tabpanel.wp-block-bechtel-tabs__tabpanel--active {
+    display: block;
+}
+
+/* Grid inside the tabs */
+.custom-projects-page .wp-block-bechtel-tabs__tabpanel .is-style-horizontal {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Fix tabs header visibility */
+.custom-projects-page .wp-block-bechtel-tabs__header {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+}
+
+
+/* --- MOBILE RESPONSIVENESS PATCH --- */
+
+/* Prevent horizontal scroll globally */
+body {
+    overflow-x: hidden;
+    /* max-width removed to fix scrolling */
+}
+
+/* Ensure images don't overflow */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Fix Hero Button wrapping */
+.wp-block-button__link {
+    white-space: normal !important;
+    word-wrap: break-word;
+    max-width: 100%;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    line-height: 1.3 !important;
+}
+
+/* Fix Hero Slider overflowing on mobile */
+@media (max-width: 1023px) {
+    .hero__slider {
+        max-width: calc(100% - 2rem) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-inline: auto !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    
+    .hero__slider::after {
+        display: none !important; /* Hide the grey decoration bar on small screens if it overflows */
+    }
+    
+    .hero__slide-nav {
+        display: none !important; /* Hide arrow controls if they push out of bounds, users can swipe (if JS supports) or rely on pagers */
+    }
+}
+
+/* Fix Inner Pages (Projects/Approach/etc) Grids on mobile */
+@media (max-width: 1023px) {
+    /* Stack the side bar and main content vertically */
+    .wp-block-bechtel-menu-layout-dynamic__inner {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+    
+    /* Make the inner grid sections 1 column */
+    .custom-projects-page .wp-block-bechtel-menu-dynamic-more {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .custom-projects-page .wp-block-bechtel-tabs__tabpanel .is-style-horizontal {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Ensure tabs are scrollable if there are many */
+    .custom-projects-page .wp-block-bechtel-tabs__tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 10px;
+    }
+}

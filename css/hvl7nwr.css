@@ -1,0 +1,80 @@
+/*
+ * The Typekit service used to deliver this font or fonts for use on websites
+ * is provided by Adobe and is subject to these Terms of Use
+ * http://www.adobe.com/products/eulas/tou_typekit. For font license
+ * information, see the list below.
+ *
+ * garamond-premier-pro-display:
+ *   - http://typekit.com/eulas/00000000000000003b9ade33
+ *   - http://typekit.com/eulas/00000000000000003b9ade37
+ *   - http://typekit.com/eulas/00000000000000003b9ade39
+ * neue-haas-grotesk-display:
+ *   - http://typekit.com/eulas/00000000000000007735bb48
+ *   - http://typekit.com/eulas/00000000000000007735bb5a
+ *   - http://typekit.com/eulas/00000000000000007735bb5e
+ *   - http://typekit.com/eulas/00000000000000007735bb62
+ *   - http://typekit.com/eulas/00000000000000007735bb67
+ *   - http://typekit.com/eulas/00000000000000007735bb6a
+ *
+ * © 2009-2026 Adobe Systems Incorporated. All Rights Reserved.
+ */
+/*{"last_published":"2023-08-28 21:03:52 UTC"}*/
+
+@import url("p.css");
+
+@font-face {
+font-family:"garamond-premier-pro-display";
+src:url("../l_8") format("woff2"),url("../d_8") format("woff"),url("../a_6") format("opentype");
+font-display:auto;font-style:normal;font-weight:300;font-stretch:normal;
+}
+
+@font-face {
+font-family:"garamond-premier-pro-display";
+src:url("../l_6") format("woff2"),url("../d_6") format("woff"),url("../a_7") format("opentype");
+font-display:auto;font-style:normal;font-weight:500;font-stretch:normal;
+}
+
+@font-face {
+font-family:"garamond-premier-pro-display";
+src:url("../l_7") format("woff2"),url("../d_7") format("woff"),url("../a_8") format("opentype");
+font-display:auto;font-style:normal;font-weight:600;font-stretch:normal;
+}
+
+@font-face {
+font-family:"neue-haas-grotesk-display";
+src:url("../l_4") format("woff2"),url("../d_2") format("woff"),url("../a_4") format("opentype");
+font-display:auto;font-style:normal;font-weight:400;font-stretch:normal;
+}
+
+@font-face {
+font-family:"neue-haas-grotesk-display";
+src:url("../l_2") format("woff2"),url("../d") format("woff"),url("../a") format("opentype");
+font-display:auto;font-style:normal;font-weight:500;font-stretch:normal;
+}
+
+@font-face {
+font-family:"neue-haas-grotesk-display";
+src:url("../l_5") format("woff2"),url("../d_3") format("woff"),url("../a_3") format("opentype");
+font-display:auto;font-style:italic;font-weight:500;font-stretch:normal;
+}
+
+@font-face {
+font-family:"neue-haas-grotesk-display";
+src:url("../l_3") format("woff2"),url("../d_4") format("woff"),url("../a_2") format("opentype");
+font-display:auto;font-style:normal;font-weight:600;font-stretch:normal;
+}
+
+@font-face {
+font-family:"neue-haas-grotesk-display";
+src:url("../l") format("woff2"),url("../d_1") format("woff"),url("../a_1") format("opentype");
+font-display:auto;font-style:italic;font-weight:600;font-stretch:normal;
+}
+
+@font-face {
+font-family:"neue-haas-grotesk-display";
+src:url("../l_1") format("woff2"),url("../d_5") format("woff"),url("../a_5") format("opentype");
+font-display:auto;font-style:normal;font-weight:700;font-stretch:normal;
+}
+
+.tk-garamond-premier-pro-display { font-family: "garamond-premier-pro-display",serif; }
+.tk-neue-haas-grotesk-display { font-family: "neue-haas-grotesk-display",sans-serif; }
